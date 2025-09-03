@@ -1,0 +1,108 @@
+<head>
+	<meta charset="UTF-8">
+	<title>Authentification</title>
+
+<style>
+    .col-md-6 img {
+	display: block;
+	margin: 0 auto;
+}
+
+
+
+
+
+
+/* Style the submit button */
+.btn-primary {
+	background-color: #007bff;
+	border-color: #007bff;
+	font-size: 16px;
+	padding: 10px 20px;
+}
+
+.btn-primary:hover {
+	background-color: #0069d9;
+	border-color: #0062cc;
+}
+header {
+  background-color: #f2f2f2;
+  padding: 10px;
+  text-align: right;
+}
+
+h3 {
+  margin: 0;
+  padding: 0;
+}
+.TUN {
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  background-color: black;
+}
+
+</style>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+   integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+   crossorigin=""/>
+  
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+   crossorigin=""></script>
+
+</head>
+<body>
+    <br>
+   
+   <br>
+	<div class="container">
+		<div class="row">
+			<div class="col-md-6">
+				<h1>Choisir une agence</h1>
+                <label _ngcontent-xys-c82="" for="immatriculation" class="label">Choisir Gouvernorat
+                    <span _ngcontent-xys-c82="" class="required">*</span>
+                 </label>
+                <select [(ngModel)]="gouvernerat" _ngcontent-xys-c82="" id="gouvernerat" name="gouvernerat" class="form-control ng-untouched ng-pristine ng-invalid">
+                    <option value="1" selected>Sousse</option>
+                    <option value="2">Bizerte</option>
+                    <option value="3">Sfax</option>
+                    <option value="4">Tataouine</option>
+                    <option value="5">Tunis</option>
+                    <option value="6">Gafsa</option>
+                    <option value="7">Béja</option>
+                    <option value="8">Ariana</option>
+                  </select>
+                  <label _ngcontent-xys-c82="" for="immatriculation" class="label">Choisir marque
+                    <span _ngcontent-xys-c82="" class="required">*</span>
+                 </label>
+                <select [(ngModel)]="gouvernerat" _ngcontent-xys-c82="" id="gouvernerat" name="gouvernerat" class="form-control ng-untouched ng-pristine ng-invalid">
+                    <option value="1" selected>KIA</option>
+                    <option value="2">TOYOTA</option>
+                    <option value="3">FORD</option>
+                    <option value="4">PEUGEOT</option>
+                    <option value="5">MAZDA</option>
+                    <option value="6">MERCEDES</option>
+                    <option value="7">BMW</option>
+                    <option value="8">SUZUKI</option>
+                  </select>
+                  <div class="form-group"> 
+                    <div _ngcontent-xys-c82="" class="bottom-bar d-flex">
+                        <button _ngcontent-xys-c82="" type="button" routerLink="/services"  class="btn mx-2 border px-5"> Retour </button>
+                        <button _ngcontent-xys-c82="" type="button" class="btn btn-primary px-5" style="z-index: 1;" routerLink="/parametrage" > Valider </button>
+                    </div>
+                </div> 
+			</div>
+			<div class="col-md-6">
+				<div id="map"></div>
+			</div>
+           
+		</div>
+	</div>
+    
+</body>
+<br>
+

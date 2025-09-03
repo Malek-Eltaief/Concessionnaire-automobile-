@@ -1,0 +1,50 @@
+<br>
+<h2>Choisir un service: </h2>
+<div class="container">
+ 
+  <div class="image-container"  >
+    <button class="button" (click)="showForm(1)">
+      <img src="assets/img/vidange.png" alt="Image 1">
+      <h4>Vidange</h4>
+    </button>
+    <button (click)="showForm(2)">
+      <img src="assets/img/diag.png" alt="Image 2">
+      <h4>Diagnostique</h4>
+    </button>
+    <button (click)="showForm(3)">
+      <img src="assets/img/reparation.png" alt="Image 3">
+      <h4>Reparation</h4>
+    </button>
+    <button (click)="showForm(4)">
+      <img src="assets/img/visite.png" alt="Image 4">
+      <h4>Visite 1000</h4>
+    </button>
+  </div>
+  <div class="form-container">
+    <form *ngIf="selectedForm" [ngSwitch]="selectedForm">
+      <ng-container *ngSwitchCase="1">
+        <h3>Service rapide Vidange</h3>
+       <input type="text" placeholder="Km">
+      </ng-container>
+      <ng-container *ngSwitchCase="2">
+        <h3>Service Diagnostic</h3>
+       <input type="text" placeholder="Km">
+       <input type="text" placeholder="Description">
+      </ng-container>
+      <ng-container *ngSwitchCase="3">
+        <h3>Service Reparation</h3>
+       <input type="text" placeholder="Km">
+      </ng-container>
+      <ng-container *ngSwitchCase="4">
+        <h3>Service Visite 1000</h3>
+        <input type="text" placeholder="Km">
+      </ng-container>
+      <div class="form-group"> 
+        <div _ngcontent-xys-c82="" class="bottom-bar d-flex">
+            <button _ngcontent-xys-c82="" type="button" routerLink="/identification"  class="btn mx-2 border px-5"> Retour </button>
+            <button _ngcontent-xys-c82="" type="button" class="btn btn-primary px-5" style="z-index: 1;"routerLink="/agence" > Valider </button>
+        </div>
+    </div> 
+    </form>
+  </div>
+</div>

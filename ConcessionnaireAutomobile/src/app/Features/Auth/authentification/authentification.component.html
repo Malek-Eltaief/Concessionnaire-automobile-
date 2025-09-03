@@ -1,0 +1,150 @@
+
+<head>
+	<meta charset="UTF-8">
+	<title>Authentification</title>
+
+</head>
+<body>
+    <br><br>
+	<div class="container">
+		<div class="row">
+			<div class="col-md-6">
+				<img src="assets/img/auth.jpg" width="550" height="640" alt="Image">
+			</div>
+			<div class="col-md-6">
+				<form [formGroup]="clientForm" (ngSubmit)="onSubmit()">
+                    
+                    
+                     <!------>
+                    <div class="form-group">
+                        
+                          <h2>Formulaire d'identification</h2>
+                            <label _ngcontent-xys-c82="" for="prénom" class="label">Prénom 
+                                   <span _ngcontent-xys-c82="" class="required">*</span>
+                          </label>
+                          <input _ngcontent-xys-c82="" type="text" id="prénom" aria-describedby="firstName" placeholder="Prénom" formControlName="firstName" class="form-control ng-untouched ng-pristine ng-invalid">
+                          <label _ngcontent-xys-c82="" for="Nom" class="label">Nom 
+                          <span _ngcontent-xys-c82="" class="required">*</span>
+                          </label>
+                          <input _ngcontent-xys-c82="" type="text" id="Nom" name="Nom" aria-describedby="Nom" placeholder="Nom" formControlName="lastName" class="form-control ng-untouched ng-pristine ng-invalid">
+                                                   
+                          
+                          
+                          
+                          
+                        <label _ngcontent-xys-c82="" for="tel" class="label">Numéro de Téléphone 
+                            <span _ngcontent-xys-c82="" class="required">*</span>
+                        </label>
+                        <input _ngcontent-xys-c82="" type="tel" id="tel" aria-describedby="tel" placeholder="Numéro de Téléphone" formControlName="numtel" maxlength="8" minlength="8" class="form-control ng-pristine ng-invalid ng-touched">
+                    
+                        <!------->
+                        <label _ngcontent-xys-c82="" for="email" class="label">Adresse e-mail 
+                            <span _ngcontent-xys-c82="" class="required">*</span>
+                        </label>
+                        <input _ngcontent-xys-c82="" type="email" id="email" aria-describedby="email" placeholder="Adresse e-mail" formControlName="email" class="form-control ng-untouched ng-pristine ng-invalid">
+                        <!-------->
+                    </div>
+                    <div class="form-group">
+                    <label _ngcontent-xys-c82="" for="immatriculation" class="label">Type d’immatriculation
+                        <span _ngcontent-xys-c82="" class="required">*</span>
+                     </label>
+                     <select formControlName="TypeImm" _ngcontent-xys-c82="" id="cars" name="cars" class="form-control ng-untouched ng-pristine ng-invalid">
+                        <option value="1" selected>TUN</option>
+                        <option value="2">RS</option>
+                        <option value="3">PAT</option>
+                        <option value="4">CMD</option>
+                        <option value="5">CD</option>
+                        <option value="6">MD</option>
+                        <option value="7">MC</option>
+                        <option value="8">CC</option>
+                      </select>
+                      <label _ngcontent-xys-c82="" for="immatriculation" class="label">Numéro d’immatriculation 
+                    <span _ngcontent-xys-c82="" class="required">*</span>
+                    </label>
+                      <div [ngSwitch]="clientForm.get('TypeImm')?.value" >
+                        <ng-container *ngSwitchCase="'1'">
+                            <div _ngcontent-xys-c82="" class="d-flex">
+                            <input _ngcontent-xys-c82="" type="tel" formControlName="registrationNumber1" style="width: 35%;" placeholder="Série" class="ng-untouched ng-pristine ng-invalid" maxlength="3">
+                            <div _ngcontent-xys-c82="" class="TUN " style="width: 30%;"> TUN</div>
+                            <input _ngcontent-xys-c82="" type="tel" formControlName="registrationNumber2" style="width: 35%;" placeholder="Numéro" class="ng-untouched ng-pristine ng-invalid" maxlength="4">
+                        </div>
+                        </ng-container>
+                      
+                        <ng-container *ngSwitchCase="'2'">
+                            <div _ngcontent-nsl-c83="" class="d-flex">
+                                <input _ngcontent-nsl-c83="" type="tel" formControlName="NumImm" placeholder="XXXXXX" class="ng-pristine ng-invalid ng-touched" maxlength="6">
+                                <div _ngcontent-nsl-c83="" class="TUN" style="width: 20%;"> RS </div>
+                            </div>
+                        </ng-container>
+                
+                      
+                        <ng-container *ngSwitchCase="3">
+                            <div _ngcontent-nsl-c83="" class="d-flex mb-3">
+                                <input _ngcontent-nsl-c83="" type="tel" formControlName="registrationNumber1" class="w-5 ng-pristine ng-invalid ng-touched" placeholder="XXXX" maxlength="4">
+                                <div _ngcontent-nsl-c83="" class="TUN" style="width: 20%;"> PAT </div>
+                                <input _ngcontent-nsl-c83="" type="tel" formControlName="registrationNumber2" class="w-5 ng-untouched ng-pristine ng-invalid" placeholder="XXXX" maxlength="4">
+                                </div>
+                        </ng-container>
+                        <ng-container *ngSwitchCase="4">
+                            <div _ngcontent-nsl-c83="" class="d-flex mb-3">
+                                <input _ngcontent-nsl-c83="" type="tel" formControlName="registrationNumber1" class="w-5 ng-pristine ng-invalid ng-touched" placeholder="XXXX" maxlength="4">
+                                <div _ngcontent-nsl-c83="" class="TUN" style="width: 20%;"> CMD </div>
+                                <input _ngcontent-nsl-c83="" type="tel" formControlName="registrationNumber2" class="w-5 ng-pristine ng-invalid ng-touched" placeholder="XXXX" maxlength="4">
+                            </div>
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'5'">
+                            <div _ngcontent-nsl-c83="" class="d-flex mb-3">
+                                <input _ngcontent-nsl-c83="" type="tel" formControlName="registrationNumber1" class="w-5 ng-pristine ng-invalid ng-untouched" placeholder="XXXX" maxlength="4">
+                                <div _ngcontent-nsl-c83="" class="TUN" style="width: 20%;"> CD </div>
+                                <input _ngcontent-nsl-c83="" type="tel" formControlName="registrationNumber2" class="w-5 ng-pristine ng-invalid ng-untouched" placeholder="XXXX" maxlength="4">
+                                </div>
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'6'">
+                            <div _ngcontent-nsl-c83="" class="d-flex mb-3">
+                                <input _ngcontent-nsl-c83="" type="tel" formControlName="registrationNumber1" class="w-5 ng-pristine ng-invalid ng-untouched" placeholder="XXXX" maxlength="4">
+                                <div _ngcontent-nsl-c83="" class="TUN" style="width: 20%;"> MD </div>
+                                <input _ngcontent-nsl-c83="" type="tel" formControlName="registrationNumber2" class="w-5 ng-pristine ng-invalid ng-untouched" placeholder="XXXX" maxlength="4">
+                                </div>
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'7'">
+                            <div _ngcontent-nsl-c83="" class="d-flex mb-3">
+                                <input _ngcontent-nsl-c83="" type="tel" formControlName="registrationNumber1" class="w-5 ng-pristine ng-invalid ng-untouched" placeholder="XXXX" maxlength="4">
+                                <div _ngcontent-nsl-c83="" class="TUN" style="width: 20%;"> MC </div>
+                                <input _ngcontent-nsl-c83="" type="tel" formControlName="registrationNumber2" class="w-5 ng-pristine ng-invalid ng-untouched" placeholder="XXXX" maxlength="4">
+                        </div>
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'8'">
+                            <div _ngcontent-nsl-c83="" class="d-flex mb-3">
+                                <input _ngcontent-nsl-c83="" type="tel" formControlName="registrationNumber1" class="w-5 ng-pristine ng-invalid ng-untouched" placeholder="XXXX" maxlength="4">
+                                <div _ngcontent-nsl-c83="" class="TUN" style="width: 20%;"> CC </div>
+                                <input _ngcontent-nsl-c83="" type="tel" formControlName="registrationNumber2" class="w-5 ng-pristine ng-invalid ng-untouched" placeholder="XXXX" maxlength="4">
+                               </div>
+                        </ng-container>
+                        
+                        
+                      </div>
+                      
+                    
+
+                    <label _ngcontent-xys-c82="" for="châssis" class="label">Numéro châssis 
+                        <span _ngcontent-xys-c82="" class="required">*</span>
+                    </label>
+                    <input _ngcontent-xys-c82="" type="text" id="châssis" aria-describedby="châssis" placeholder="Numéro du châssis" minlength="13" maxlength="17" formControlName="Numchassis" class="form-control ng-untouched ng-pristine ng-invalid">
+                </div>  
+                <div class="form-group"> 
+                <div _ngcontent-xys-c82="" class="bottom-bar d-flex">
+                    <button _ngcontent-xys-c82="" type="submit" routerLink="/identification"  class="btn mx-2 border px-5"> Retour </button>
+                    <button _ngcontent-xys-c82="" type="submit" class="btn btn-primary px-5" style="z-index: 1;" routerLink="/identification"> Valider </button>
+                </div>
+                 </div> 
+
+				</form>
+			</div>
+        </div>
+    </div> 
+
+	
+	<!-- Ajouter le lien vers le fichier JavaScript Bootstrap -->
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+</body>
+
